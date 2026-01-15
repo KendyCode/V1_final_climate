@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OctoClimServ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Lien vers la feuille de style de Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+    <!-- Lien vers la bibliothèque Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+<h1>Ma carte OpenStreetMap</h1>
+<div id="map"></div>
+
+<div id="controls">
+    <!-- Point par défaut-->
+    <label>
+        Latitude :
+        <input type="number" id="latInput" step="any" value="48.8566">
+    </label>
+
+    <label>
+        Longitude :
+        <input type="number" id="lngInput" step="any" value="2.3522">
+    </label>
+    <p><br></p>
+    <label>
+        Date de début :
+        <input type="date" id="startDate" step="any" value="2025-01-01">
+    </label>
+
+    <label>
+        Date de fin :
+        <input type="date" id="endDate" step="any" value="2025-12-31">
+    </label>
+
+    <p><br></p>
+
+    <h3>Paramètres météo :</h3>
+    <div id="params">
+        <label><input type="checkbox" name="param" value="temperature_2m" checked> Température</label><br>
+        <label><input type="checkbox" name="param" value="relative_humidity_2m" checked> Humidité relative</label><br>
+        <label><input type="checkbox" name="param" value="dew_point_2m" checked> Point de rosée</label><br>
+        <label><input type="checkbox" name="param" value="precipitation" checked> Précipitations</label><br>
+        <label><input type="checkbox" name="param" value="pressure_msl" checked> Pression atmosphérique</label><br>
+        <label><input type="checkbox" name="param" value="surface_pressure" checked> Pression de surface</label><br>
+        <label><input type="checkbox" name="param" value="et0_fao_evapotranspiration" checked> Évapotranspiration</label><br>
+        <label><input type="checkbox" name="param" value="wind_speed_10m" checked> Vitesse du vent</label><br>
+        <label><input type="checkbox" name="param" value="wind_direction_10m" checked> Direction du vent</label><br>
+        <label><input type="checkbox" name="param" value="direct_radiation" checked> Rayonnement direct</label><br>
+        <label><input type="checkbox" name="param" value="direct_radiation_instant" checked> Rayonnement direct instantané</label><br>
+    </div>
+
+    <p><br></p>
+    <button id="goBtn">Mise à jour</button>
+</div>
+
+<!--Lien pour récupérer les données-->
+
+<a id="accessLink" href="#" target="_blank" style="display:none; margin-top: 10px; display: inline-block;">
+    Accéder aux données JSON
+</a>
+
+<a id="downloadCSV" href="#" target="_blank" style="display:none; margin-top: 10px; display: inline-block;">
+    Télécharger CSV
+</a>
+<a id="downloadExcel" href="#" target="_blank" style="display:none; margin-top: 10px; display: inline-block;">
+    Télécharger Excel
+</a>
+
+<button id="saveToDb" style="display:none; margin-top: 10px; background-color: #4CAF50; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer;">
+    Envoyer vers BDD
+</button>
+
+<script src="{{ url_for('static', filename='js/scriptOctoClim.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,27 @@
+#map {
+    height: 400px;
+    margin: 10px;
+    border-color: black;
+    border-width: 3px;
+    border-style: solid;
+    border-radius: 20px;
+}
+
+#controls {
+    margin-top: 10px;
+}
+
+#controls input {
+    width: 120px;
+    margin-right: 5px;
+}
+
+h1 {
+    text-align: center;
+
+}
+
+body {
+    background : linear-gradient(burlywood,white);
+
+}
